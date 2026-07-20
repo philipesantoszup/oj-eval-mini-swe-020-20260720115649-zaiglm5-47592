@@ -135,6 +135,11 @@ int return_pages(void *p) {
     int idx = get_page_idx(p);
     if (idx < 0) return -EINVAL;
     
+    if (page_rank[idx] <= 0) {
+        // Either allocated (negative) or invalid
+        if (page_rank[idx] >= 0) return -EINVAL;  // Already free or uninit
+    }
+    
     int rank = -page_rank[idx];  // Get the rank (stored as negative)
     
     if (rank <= 0 || rank > MAX_RANK) return -EINVAL;  // Not allocated or already freed
